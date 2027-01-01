@@ -47,6 +47,7 @@ export default async function ProjectPage({
 
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const sections = [
+    ["My part", project.part],
     ["The idea", project.overview ?? project.description],
     ["How it works", project.approach],
     ["Where it landed", project.results],
@@ -64,10 +65,19 @@ export default async function ProjectPage({
               </Link>
               <h1>{project.title}</h1>
               <p>{project.description}</p>
-              {project.github && (
-                <a href={project.github} className="btn">
-                  View the code
-                </a>
+              {(project.demo || project.github) && (
+                <div className="links">
+                  {project.demo && (
+                    <a href={project.demo} className="btn">
+                      Open the live demo
+                    </a>
+                  )}
+                  {project.github && (
+                    <a href={project.github} className={project.demo ? "btn light" : "btn"}>
+                      View the code
+                    </a>
+                  )}
+                </div>
               )}
             </div>
             <Image src={`/art/${project.id}.webp`} alt="" width={640} height={560} priority sizes="(max-width: 760px) 80vw, 480px" />
@@ -81,20 +91,14 @@ export default async function ProjectPage({
                 <dt>Year</dt>
                 <dd>{project.year}</dd>
               </div>
-              {project.collaboration && (
-                <div>
-                  <dt>Team</dt>
-                  <dd>{project.collaboration}</dd>
-                </div>
-              )}
               <div>
                 <dt>Built with</dt>
                 <dd>{project.tags.join(", ")}</dd>
               </div>
-              {project.repoNote && (
+              {project.privateCode && (
                 <div>
                   <dt>Code</dt>
-                  <dd>{project.repoNote}</dd>
+                  <dd>Private repository</dd>
                 </div>
               )}
             </dl>
@@ -119,16 +123,6 @@ export default async function ProjectPage({
                     </li>
                   ))}
                 </ol>
-              </section>
-            )}
-            {project.evidence && (
-              <section>
-                <h2>Evidence</h2>
-                <ul className="evidence">
-                  {project.evidence.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
               </section>
             )}
           </article>

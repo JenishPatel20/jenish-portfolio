@@ -1,8 +1,8 @@
-import { BoxGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, TorusGeometry } from "three";
+import { BoxGeometry, CapsuleGeometry, ConeGeometry, CylinderGeometry, SphereGeometry, TorusGeometry } from "three";
 import { ball, box, cylinder, Model, rod, type Materials } from "./kit";
 import type { Swatch } from "./palette";
 
-export type StudioObjectId = "monitor" | "diploma" | "notebook" | "hobbies" | "sports" | "interests";
+export type StudioObjectId = "monitor" | "diploma" | "notebook" | "hobbies" | "sports" | "interests" | "skills";
 
 /** The desk inside the studio: a second, smaller world. */
 export function buildStudio(materials: Materials) {
@@ -42,6 +42,11 @@ export function buildStudio(materials: Materials) {
     m.add3(box(1, 0.12, 0.02), "dark", 0, 1.1, 0.08);
     for (const [y, w] of [[0.85, 1.4], [0.7, 1.2], [0.55, 1.3]]) m.add3(box(w, 0.045, 0.02), "sand", 0, y, 0.08);
     m.add3(rod(0.16, 0.16, 0.05), "accent", 0.6, 0.38, 0.11);
+    // the certificate
+    m.add3(box(1, 0.75, 0.1), "dark", 0.5, -0.95);
+    m.add3(box(0.84, 0.59, 0.04), "cloud", 0.5, -0.87, 0.05);
+    m.add3(box(0.5, 0.07, 0.02), "water", 0.5, -0.5, 0.08);
+    m.add3(box(0.6, 0.04, 0.02), "sand", 0.5, -0.65, 0.08);
   });
 
   place("notebook", 0.3, 0, 1.55, 0.12, (m) => {
@@ -54,21 +59,53 @@ export function buildStudio(materials: Materials) {
     m.add3(cylinder(0.045, 0.045, 1.2, 10), "accent", 1.5, 0.05, 0.1, [Math.PI / 2, 0, 0.5]);
   });
 
+  // a globe with a pin in the next place to go
   place("hobbies", 2.9, 0, -1, -0.3, (m) => {
-    m.add3(cylinder(0.5, 0.5, 0.1), "dark");
-    m.add3(cylinder(0.06, 0.06, 1.7, 12), "dark", 0, 0.1);
-    m.add3(new TorusGeometry(0.62, 0.08, 12, 40, Math.PI), "accent", 0, 1.2);
-    for (const side of [-1, 1]) {
-      m.add3(new CylinderGeometry(0.34, 0.34, 0.24, 28).rotateZ(Math.PI / 2), "dark", side * 0.62, 1.1);
-      m.add3(new CylinderGeometry(0.27, 0.3, 0.16, 28).rotateZ(Math.PI / 2), "path", side * 0.45, 1.1);
-    }
+    m.add3(cylinder(0.45, 0.5, 0.1), "dark");
+    m.add3(cylinder(0.06, 0.06, 0.35, 12), "dark", 0, 0.1);
+    m.add3(new TorusGeometry(0.88, 0.05, 10, 40, Math.PI), "dark", 0, 1.28, 0, [0, 0, -Math.PI / 2 - 0.4]);
+    m.add3(ball(0.8), "water", 0, 1.28);
+    const land: [number, number, number][] = [[-0.5, 0.45, 0.42], [-0.25, -0.35, 0.3], [0.45, 0.25, 0.44], [0.75, -0.3, 0.26], [1.5, 0.4, 0.4], [-1.5, 0.1, 0.4], [3, 0.2, 0.45]];
+    for (const [a, b, r] of land)
+      m.add3(new SphereGeometry(0.815, 18, 8, 0, Math.PI * 2, 0, r).rotateX(Math.PI / 2 - b).rotateY(a), "hill", 0, 1.28);
+    m.add3(cylinder(0.02, 0.02, 0.3, 8), "dark", 0.3, 1.9, 0.5, [0.6, 0, -0.35]);
+    m.add3(ball(0.1), "accent", 0.4, 2.18, 0.67);
   });
 
-  place("sports", -3.5, 0, 0.9, 0, (m) => {
-    m.add3(cylinder(0.5, 0.6, 0.16), "dark");
-    m.add3(ball(0.85), "wall", 0, 0.95);
-    for (const turn of [[0, 0, 0], [Math.PI / 2, 0, 0], [0, Math.PI / 2, 0]] as [number, number, number][])
-      m.add3(new TorusGeometry(0.845, 0.03, 8, 60), "dark", 0, 0.95, 0, turn);
+  // cricket bat, badminton racket and pickleball paddle in a crate
+  place("sports", -3.7, 0, 0.7, 0.25, (m) => {
+    m.add3(box(1.5, 0.7, 0.8), "water");
+    m.add3(box(1.56, 0.1, 0.86), "dark", 0, 0.62);
+    const bat = m.child(-0.42, 0.3, 0);
+    bat.rotation.z = 0.16;
+    bat.add3(box(0.34, 1.4, 0.14), "path", 0, 0.1);
+    bat.add3(cylinder(0.07, 0.07, 0.6, 12), "accent", 0, 1.5);
+    const racket = m.child(0.1, 0.3, -0.1);
+    racket.rotation.z = -0.06;
+    racket.add3(cylinder(0.045, 0.06, 1.3, 12), "dark");
+    racket.add3(new TorusGeometry(0.4, 0.045, 10, 40).scale(1, 1.2, 1), "accent", 0, 1.76);
+    for (let i = -2; i <= 2; i++) {
+      racket.add3(box(0.018, 0.86 - Math.abs(i) * 0.1, 0.018), "wall", i * 0.13, 1.33 + Math.abs(i) * 0.05);
+      racket.add3(box(0.74 - Math.abs(i) * 0.08, 0.018, 0.018), "wall", 0, 1.76 + i * 0.16);
+    }
+    const paddle = m.child(0.5, 0.3, 0.1);
+    paddle.rotation.z = -0.24;
+    paddle.add3(cylinder(0.065, 0.065, 0.6, 12), "dark");
+    paddle.add3(box(0.56, 0.62, 0.1), "tree", 0, 0.55);
+    paddle.add3(rod(0.28, 0.28, 0.1), "tree", 0, 1.17);
+    m.add3(ball(0.17), "accent", -0.35, 0.17, 0.75);
+    m.add3(ball(0.19), "wallWarm", 0.3, 0.19, 0.72);
+  });
+
+  place("skills", -1.75, 0, 1.6, 0.15, (m) => {
+    m.add3(box(1.4, 0.5, 0.75), "accent");
+    m.add3(box(1.46, 0.1, 0.81), "dark", 0, 0.46);
+    for (const x of [-0.62, 0.62]) m.add3(box(0.08, 0.55, 0.12), "dark", x, 0.5);
+    m.add3(new CylinderGeometry(0.055, 0.055, 1.32, 14).rotateZ(Math.PI / 2), "path", 0, 1);
+    m.add3(box(0.3, 0.14, 0.05), "wallWarm", 0, 0.25, 0.37);
+    m.add3(cylinder(0.05, 0.05, 0.45, 10), "wallWarm", -0.32, 0.5, 0.18, [0.2, 0, 0.2]);
+    m.add3(cylinder(0.05, 0.05, 0.5, 10), "water", 0.1, 0.5, 0.2, [0.1, 0, -0.15]);
+    m.add3(cylinder(0.05, 0.05, 0.4, 10), "tree", 0.36, 0.5, 0.15, [0.15, 0, 0.1]);
   });
 
   place("interests", 3.7, 0, 1.1, -0.25, (m) => {

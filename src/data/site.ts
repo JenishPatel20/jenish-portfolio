@@ -7,6 +7,6 @@ export const site = {
   email: "jenishvpatel4995@gmail.com",
   github: "https://github.com/JenishPatel20",
   linkedin: "https://www.linkedin.com/in/jenish--patel",
-  location: "New Brunswick, NJ",
+  location: "North Brunswick, NJ",
   resume: "/Resume.pdf",
 } as const;

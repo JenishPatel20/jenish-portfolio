@@ -38,7 +38,8 @@ interface Place {
 export const places: Record<LandmarkId, Place> = {
   "android-photo-manager": { at: [-10.3, 0, 5.2], turn: 0.7, label: 1.6 },
   "chess-engine": { at: [-5.3, 0, 9.5], turn: 0.2, scale: 0.9, label: 1.6 },
-  "ai-localization": { at: [6, 0, 9.3], turn: -0.15, label: 1.1 },
+  "evacuation-simulator": { at: [5.3, 0, 9], turn: -0.1, label: 2.3 },
+  "ai-localization": { at: [11, 0, 4.4], turn: 0.35, scale: 0.9, label: 1.1 },
   "auction-master": { at: [-6, STEP, 4.9], turn: 0.3, label: 2.4 },
   "edge-ai-benchmark": { at: [1.4, STEP, 6.3], turn: 0.05, label: 2.5 },
   studio: { at: [6.8, STEP, 4.1], turn: -0.25, label: 2.6 },
@@ -50,7 +51,7 @@ export const places: Record<LandmarkId, Place> = {
 };
 
 const TREES: [number, number, number][] = [
-  [-8.4, 0, 8], [9.6, 0, 7], [11.8, 0, 2.6], [12.4, 0, -1.6], [-12.3, 0, 1], [2.6, 0, 11.4],
+  [-8.4, 0, 8], [8.8, 0, 8], [12.9, 0, 1.6], [12.4, 0, -1.6], [-12.3, 0, 1], [1.9, 0, 11.9],
   [-8.8, 1, 2.4], [-9.6, 1, -1.6], [9.2, 1, 0.9], [9.8, 1, -2.4], [-3.7, 1, 7.6],
   [-7.2, 2, -0.9], [7.2, 2, -1.2], [-7.2, 2, -4.2], [-1.9, 2, 2.2],
   [5.2, 3, -3.4], [-4.6, 3, -3], [5.1, 3, -5.8],
@@ -66,7 +67,8 @@ const stair = ({ x, z, level }: (typeof STAIRS)[number]): Point[] => [
 /** The hiker's walk, one leg between each pair of stops on the page. */
 const LEGS: Point[][] = [
   [[-7.9, 0, 9.9], [-6, 0, 11.3], [-2.6, 0, 11.6]],
-  [[-2.6, 0, 11.6], [-0.4, 0, 11.4], ...stair(STAIRS[0]), [0.4, STEP, 8], [-1.4, STEP, 7.9]],
+  [[-2.6, 0, 11.6], [-0.4, 0, 11.3], [2.2, 0, 11.1]],
+  [[2.2, 0, 11.1], [0.9, 0, 11.1], ...stair(STAIRS[0]), [0.4, STEP, 8], [-1.4, STEP, 7.9]],
   [[-1.4, STEP, 7.9], [1.2, STEP, 8.05], [4.2, STEP, 7.2], [5.7, STEP, 6]],
   [[5.7, STEP, 6], [4.2, STEP, 7.2], [1.2, STEP, 8.05], [-1.4, STEP, 7.6], ...stair(STAIRS[1]), [-1.6, 2 * STEP, 3.8], [1.7, 2 * STEP, 3.6]],
   [[1.7, 2 * STEP, 3.6], [-0.4, 2 * STEP, 3.8], [-2.2, 2 * STEP, 3.6]],

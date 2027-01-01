@@ -6,13 +6,14 @@ import {
   TorusGeometry,
   Vector2,
 } from "three";
-import { ball, box, cylinder, disc, Model, rod, roof, type Materials } from "./kit";
+import { ball, box, cylinder, disc, Model, oval, rod, roof, type Materials } from "./kit";
 import type { Swatch } from "./palette";
 
 /** Landmarks named after a project id open that project's case study. */
 export type LandmarkId =
   | "chess-engine"
   | "ai-localization"
+  | "evacuation-simulator"
   | "android-photo-manager"
   | "auction-master"
   | "edge-ai-benchmark"
@@ -82,6 +83,33 @@ export const landmarkBuilders: Record<LandmarkId, (m: Landmark) => void> = {
     );
     m.add3(box(0.2, 0.2, 0.2), "accent", -0.36, 0.05, 0.72);
     m.add3(ball(0.07), "wall", -0.36, 0.31, 0.72);
+  },
+
+  "evacuation-simulator"(m) {
+    const squash = 0.78;
+    (["wall", "accent", "wall", "accent", "wall"] as const).forEach((swatch, i) =>
+      m.add3(oval(1.85 - i * 0.17, 1.68 - i * 0.17, 0.95 - i * 0.17, squash), swatch),
+    );
+    m.add3(oval(1.02, 0.01, 0.06, squash), "hill");
+    for (let i = -2; i <= 2; i++) m.add3(box(0.03, 0.01, 0.9), "wall", i * 0.28, 0.06);
+    // gates in the outer wall, and the crowd on its way out of them
+    for (const a of [-0.75, 0, 0.75, 1.9, 3.1, 4.4]) {
+      const [x, z] = [Math.sin(a), Math.cos(a) * squash];
+      m.add3(box(0.4, 0.42, 0.1), "dark", x * 1.84, 0, z * 1.84, [0, a, 0]);
+      if (Math.abs(a) > 1) continue;
+      for (let i = 0; i < 7; i++) {
+        const k = 1.98 + i * 0.1;
+        const side = (((i * 7) % 5) - 2) * 0.07;
+        const [px, pz] = [x * k + Math.cos(a) * side, z * k - Math.sin(a) * side];
+        m.add3(cylinder(0.035, 0.045, 0.15, 10), (["accent", "water", "wallWarm"] as const)[i % 3], px, 0, pz);
+        m.add3(ball(0.04), "wall", px, 0.18, pz);
+      }
+    }
+    for (const [x, z] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      m.add3(cylinder(0.035, 0.045, 1.75, 8), "dark", x * 1.45, 0, z * 1.12);
+      m.add3(box(0.46, 0.24, 0.06), "dark", x * 1.45, 1.7, z * 1.12, [0, Math.atan2(-x, -z), 0]);
+      m.add3(box(0.38, 0.16, 0.08), "path", x * 1.45, 1.74, z * 1.12, [0, Math.atan2(-x, -z), 0]);
+    }
   },
 
   "industrial-anomaly-detection"(m) {

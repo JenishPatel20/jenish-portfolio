@@ -8,6 +8,7 @@ import {
   Matrix4,
   Mesh,
   MeshStandardMaterial,
+  Path,
   Quaternion,
   Shape,
   SphereGeometry,
@@ -105,6 +106,13 @@ export function roof(halfWidth: number, h: number, depth: number, top = 0) {
     new Vector2(-top, h),
   ]);
   return new ExtrudeGeometry(shape, { depth, bevelEnabled: false }).translate(0, 0, -depth / 2);
+}
+
+/** An oval ring, like a row of seats, lying on the ground. */
+export function oval(outer: number, inner: number, h: number, squash: number) {
+  const shape = new Shape().absellipse(0, 0, outer, outer * squash, 0, Math.PI * 2, false, 0);
+  shape.holes.push(new Path().absellipse(0, 0, inner, outer * squash - (outer - inner), 0, Math.PI * 2, true, 0));
+  return new ExtrudeGeometry(shape, { depth: h, bevelEnabled: false, curveSegments: 40 }).rotateX(-Math.PI / 2);
 }
 
 /** One sheet of the contour model: a wavy disc with its base on the ground. */

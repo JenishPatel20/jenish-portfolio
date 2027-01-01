@@ -268,7 +268,7 @@ export class WorldEngine {
     const f = smooth(this.progress - i);
     const [a, b] = [shots[i], shots[i + 1]];
     const z = smooth(clamp(this.zoom, 0, 1));
-    const studio = shots[3];
+    const studio = shots[stops.findIndex((s) => s.id === "studio")];
     const pick = (key: "distance" | "azimuth" | "elevation" | "shift", closeUp: number) =>
       mix(mix(a[key], b[key], f), closeUp, z);
 
@@ -341,7 +341,7 @@ export class WorldEngine {
     view.distance += ((model ? near * (narrow ? 1.25 : 1) : narrow ? 39 : 20) - view.distance) * ease(0.08);
     view.azimuth += ((model ? model.rotation.y * 0.5 - 0.1 : -0.32) - view.azimuth) * ease(0.08);
     view.elevation += ((this.focus === "notebook" ? 0.68 : 0.32) - view.elevation) * ease(0.08);
-    this.place(view.target, view.distance, view.azimuth + this.sway.x * 0.15, view.elevation + this.sway.y * 0.05, narrow ? 0 : 0.07, narrow ? 0.05 : 0.02);
+    this.place(view.target, view.distance, view.azimuth + this.sway.x * 0.15, view.elevation + this.sway.y * 0.05, narrow ? 0 : 0.07, narrow ? (model ? 0.16 : 0.05) : 0.02);
 
     popIn.forEach((item, i) => {
       const a = clamp((now - this.enteredAt - 120 - i * 60) / 520, 0, 1) - 1;

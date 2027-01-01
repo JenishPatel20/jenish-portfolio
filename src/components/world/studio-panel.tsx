@@ -24,9 +24,19 @@ export function StudioPanel({ selected, onSelect, onLeave }: Props) {
         <ArrowLeft size={18} aria-hidden="true" />
         Back outside
       </button>
-      <div className={styles.note} aria-live="polite">
+      <div className={styles.note} data-lenis-prevent aria-live="polite">
         <h2>{item?.name ?? "Inside the studio"}</h2>
         <p>{item?.text ?? "Pick something up. Each of these holds a piece of my story."}</p>
+        {item?.list && (
+          <dl>
+            {item.list.map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
       </div>
       <div className={styles.objects}>
         {studioItems.map(({ id, name }) => (

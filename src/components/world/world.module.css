@@ -264,6 +264,17 @@
   border-radius: 20px;
   background: var(--paper);
 }
+.note dl {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.note dl div + div {
+  margin-top: 8px;
+}
+.note dt {
+  font-weight: 700;
+}
 .note h2 {
   font-size: 38px;
   margin-bottom: 8px;
@@ -333,6 +344,9 @@
   .note {
     bottom: 92px;
     padding: 16px 20px 18px;
+    max-height: 42svh;
+    overflow-y: auto;
+    pointer-events: auto;
   }
   .note h2 {
     font-size: 32px;

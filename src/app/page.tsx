@@ -45,7 +45,7 @@ export default function Home() {
             <div>
               <h2>Say hello</h2>
               <p>
-                I&apos;m looking for new grad and early-career roles in software, backend, full-stack, AI and data.
+                I&apos;m looking for new grad and early-career roles in software, backend, full-stack, AI and data. I&apos;m in {site.location}, can work anywhere in the US, and can start from March 20, 2027.
               </p>
               <ul>
                 <li>

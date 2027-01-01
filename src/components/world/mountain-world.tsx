@@ -23,6 +23,7 @@ const project = Object.fromEntries(projects.map((p) => [p.id, p]));
 const labelText: Partial<Record<LandmarkId, string>> = {
   "chess-engine": "Chess engine",
   "ai-localization": "Robot in a maze",
+  "evacuation-simulator": "Evacuation simulator",
   "android-photo-manager": "Photo album app",
   "auction-master": "Auction Master",
   "edge-ai-benchmark": "Edge AI benchmark",
@@ -35,7 +36,11 @@ const labelText: Partial<Record<LandmarkId, string>> = {
 const copy: Record<string, { title: string; text: string }> = {
   foothills: {
     title: "The foothills",
-    text: "Chess rules, app screens and a robot lost in a maze. This is where I learned to take a problem apart.",
+    text: "Chess rules and a phone app, both in Java. This is where I learned to take a problem apart.",
+  },
+  stadium: {
+    title: "The way out",
+    text: "A crowd leaving a stadium, and a robot lost in a maze. Both need a good route.",
   },
   "first-terrace": {
     title: "The first terrace",
@@ -47,7 +52,7 @@ const copy: Record<string, { title: string; text: string }> = {
   },
   greenlit: {
     title: "Greenlit cinema",
-    text: "AI/ML Engineer Intern in 2026. I built a market analysis API with more than 20 endpoints, a scraping pipeline, and Gemini-powered script analysis for film investors.",
+    text: "AI/ML Engineer Intern in 2026. I built the data pipeline for more than 40,000 films, and the service that helps creators judge an idea before they make it.",
   },
   "signal-ridge": {
     title: "Signal ridge",
@@ -55,7 +60,7 @@ const copy: Record<string, { title: string; text: string }> = {
   },
   rutgers: {
     title: "Rutgers hall",
-    text: "M.S. in Computer Science, December 2026, after a B.S. here in 2024. I also ran building operations on campus for almost three years.",
+    text: "M.S. in Computer Science, December 2026, GPA 3.83, after a B.S. here in 2024. I also ran building operations on campus for almost three years.",
   },
   lighthouse: {
     title: "The summit",
@@ -316,6 +321,11 @@ export function MountainWorld() {
                         <div key={item.id}>
                           <dt>{item.name}</dt>
                           <dd>{item.text}</dd>
+                          {item.list?.map(([label, value]) => (
+                            <dd key={label}>
+                              {label}: {value}
+                            </dd>
+                          ))}
                         </div>
                       ))}
                     </dl>
