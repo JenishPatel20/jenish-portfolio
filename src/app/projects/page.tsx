@@ -1,42 +1,38 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { ProjectCard } from "@/components/project-card";
-import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { projects } from "@/data/projects";
 
 export const metadata = {
-  title: "Projects — Jenish Patel",
-  description: "All projects by Jenish Patel — AI/ML, full-stack, systems, and mobile.",
+  title: "Projects",
+  description: "Projects by Jenish Patel in AI and machine learning, full-stack, systems and mobile.",
+  alternates: { canonical: "/projects" },
 };
+
+const ordered = [...projects].sort((a, b) => Number(b.featured ?? false) - Number(a.featured ?? false) || b.year - a.year);
 
 export default function ProjectsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="min-h-screen bg-pg-section-alt pt-24 pb-20">
-        <div className="section-container">
-
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-sm mb-10 transition-colors duration-200 text-pg-text-3 hover:text-pg-text-1"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back home
-          </Link>
-
-          <div className="mb-10">
-            <p className="section-label mb-2">Work</p>
-            <h1 className="text-4xl font-bold tracking-tight text-pg-text-1">
-              All Projects
-            </h1>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+      <main className="projects">
+        <div className="wrap">
+          <h1>Projects</h1>
+          <ol>
+            {ordered.map((project, i) => (
+              <li key={project.id} data-featured={project.featured}>
+                <Link href={`/projects/${project.id}`}>
+                  <Image src={`/art/${project.id}.webp`} alt="" width={640} height={560} priority={i < 2} sizes="(max-width: 760px) 90vw, 560px" />
+                  <div>
+                    <h2>{project.title}</h2>
+                    <p>{project.short}</p>
+                    <p className="tags">{project.tags.slice(0, 4).join(", ")}</p>
+                  </div>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </main>
       <SiteFooter />

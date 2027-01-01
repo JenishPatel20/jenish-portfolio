@@ -1,0 +1,418 @@
+.world {
+  position: relative;
+  margin-top: calc(-1 * var(--header));
+  background: linear-gradient(var(--sky) 55%, var(--sky-pale));
+  isolation: isolate;
+}
+
+/* The canvas stays put while the page scrolls over it. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.world[data-inside="true"] {
+  z-index: 30;
+}
+.canvas,
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.canvas {
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.poster {
+  inset: 12% 0 auto 26%;
+  width: 78%;
+  height: 84%;
+  object-fit: contain;
+  transition: opacity 0.5s;
+}
+.world[data-ready="true"] .canvas {
+  opacity: 1;
+}
+.world[data-ready="true"] .poster {
+  opacity: 0;
+}
+.world[data-inside="true"] .canvas {
+  background: var(--red);
+}
+
+.name {
+  position: absolute;
+  left: max(18px, calc((100vw - 1180px) / 2), 5vw);
+  top: calc(var(--header) + 3svh);
+  width: min-content;
+  font-size: min(16.5vw, 40svh);
+  font-stretch: 50%;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+}
+
+.labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.labels button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 6px 13px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0.25s;
+}
+.labels button[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.world[data-inside="true"] .labels,
+.world[data-inside="true"] .name,
+.world[data-inside="true"] .altimeter,
+.world[data-inside="true"] .route {
+  visibility: hidden;
+}
+.world[data-inside="true"] .labels button {
+  visibility: hidden;
+}
+.wipe {
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  clip-path: circle(0%);
+  pointer-events: none;
+}
+
+/* the text, scrolling over the stage */
+.route {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+}
+.route a,
+.route button {
+  pointer-events: auto;
+}
+.start,
+.stop {
+  display: flex;
+  min-height: 100svh;
+  margin-bottom: 70svh;
+  padding: var(--header) max(18px, calc((100vw - 1180px) / 2), 5vw) 0;
+}
+.stop:last-child {
+  margin-bottom: 0;
+}
+.start {
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 7svh;
+  font-size: 19px;
+}
+.start p {
+  max-width: 23em;
+  margin-bottom: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.start > div,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+.stop {
+  align-items: center;
+}
+.stop[data-card="right"] {
+  justify-content: flex-end;
+}
+.card {
+  width: min(390px, 100%);
+  padding: 26px 28px 28px;
+  border-radius: 20px;
+  background: var(--paper);
+}
+.card h2 {
+  font-size: 46px;
+  line-height: 0.95;
+  margin-bottom: 12px;
+}
+.card ul {
+  margin-top: 18px;
+  display: grid;
+  gap: 14px;
+}
+.card li a {
+  display: block;
+}
+.card li span {
+  display: block;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.card > button,
+.card > a,
+.actions {
+  margin-top: 18px;
+}
+.card > a {
+  display: inline-block;
+}
+.card button:disabled {
+  opacity: 0.5;
+}
+.art,
+.plainStudio {
+  display: none;
+}
+
+/* height gauge */
+.altimeter {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 2;
+}
+.altimeter ol {
+  position: absolute;
+  right: 14px;
+  top: 50svh;
+  transform: translateY(-50%);
+  display: grid;
+}
+.altimeter button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 44px;
+  height: 34px;
+  padding-right: 4px;
+}
+.altimeter button::after {
+  content: "";
+  width: 30px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--ink);
+  transform: scaleX(0.45);
+  transform-origin: right;
+  transition: transform 0.25s var(--ease-out);
+}
+.altimeter button:hover::after {
+  transform: scaleX(0.72);
+}
+.altimeter button[aria-current]::after {
+  transform: none;
+  background: var(--red);
+}
+.altimeter span {
+  position: absolute;
+  right: 44px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.altimeter button:hover span,
+.altimeter button:focus-visible span {
+  opacity: 1;
+}
+
+/* inside the studio */
+.studio {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.studio button {
+  pointer-events: auto;
+}
+.studio > button {
+  position: absolute;
+  top: 16px;
+  left: max(18px, 4vw);
+}
+.note {
+  position: absolute;
+  right: max(18px, 5vw);
+  bottom: 112px;
+  width: min(390px, calc(100% - 36px));
+  padding: 22px 26px 24px;
+  border-radius: 20px;
+  background: var(--paper);
+}
+.note dl {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.note dl div + div {
+  margin-top: 8px;
+}
+.note dt {
+  font-weight: 700;
+}
+.note h2 {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+.objects {
+  position: absolute;
+  inset: auto 0 20px;
+  display: flex;
+  justify-content: safe center;
+  gap: 8px;
+  padding: 6px 18px;
+  overflow-x: auto;
+  pointer-events: auto;
+}
+.objects button {
+  flex: none;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 99px;
+  background: var(--paper);
+  font-weight: 700;
+}
+.objects button[aria-pressed="true"] {
+  background: var(--sun);
+}
+.studio :focus-visible {
+  outline-color: var(--sun);
+}
+
+@media (max-width: 760px) {
+  .name {
+    font-size: 29vw;
+    top: calc(var(--header) + 4px);
+  }
+  .poster {
+    inset: 30% 0 auto;
+    width: 100%;
+    height: 46%;
+  }
+  .start {
+    padding-bottom: 28px;
+    font-size: 17px;
+  }
+  .stop,
+  .stop[data-card="right"] {
+    align-items: flex-end;
+    padding-bottom: 20px;
+  }
+  .card {
+    width: 100%;
+    padding: 18px 20px 20px;
+  }
+  .card h2 {
+    font-size: 36px;
+    margin-bottom: 8px;
+  }
+  .card ul {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  .card li span {
+    font-size: 15px;
+  }
+  .altimeter {
+    display: none;
+  }
+  .note {
+    bottom: 92px;
+    padding: 16px 20px 18px;
+    max-height: 42svh;
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .note h2 {
+    font-size: 32px;
+  }
+  .objects {
+    justify-content: flex-start;
+  }
+}
+
+/* The plain page: same words, still pictures, no canvas. */
+.world[data-mode="plain"] .stage {
+  position: relative;
+  height: min(100svh, 860px);
+}
+.world[data-mode="plain"] :is(.canvas, .labels, .wipe, .altimeter, .climb, .enter) {
+  display: none;
+}
+.world[data-mode="plain"] .route {
+  margin-top: calc(-1 * min(100svh, 860px));
+  padding-bottom: 80px;
+}
+.world[data-mode="plain"] .start {
+  min-height: min(100svh, 860px);
+  margin-bottom: 40px;
+}
+.world[data-mode="plain"] .stop {
+  min-height: 0;
+  margin-bottom: 56px;
+  padding-top: 0;
+  padding-bottom: 0;
+  align-items: center;
+  gap: 40px;
+}
+.world[data-mode="plain"] .stop[data-card="left"] {
+  flex-direction: row-reverse;
+}
+.world[data-mode="plain"] .art {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.world[data-mode="plain"] .art img {
+  width: min(250px, 50%);
+  height: auto;
+}
+.world[data-mode="plain"] .card {
+  flex: 1;
+  width: auto;
+}
+.world[data-mode="plain"] .plainStudio {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.plainStudio dt {
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .world[data-mode="plain"] .stop,
+  .world[data-mode="plain"] .stop[data-card="left"] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .world[data-mode="plain"] .art img {
+    width: 33%;
+  }
+}

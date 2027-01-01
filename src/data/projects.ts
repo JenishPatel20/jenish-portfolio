@@ -3,13 +3,15 @@ export type RoleFilter = "ai-ml" | "full-stack" | "systems" | "mobile";
 export interface Project {
   id: string;
   title: string;
+  /** One line for lists and the mountain. */
+  short: string;
   description: string;
   tags: string[];
   roles: RoleFilter[];
+  /** Shown larger, at the top of the projects page. */
   featured?: boolean;
   github?: string;
   demo?: string;
-  status: "live" | "wip" | "research";
   year: number;
   highlight?: string;
   // Case study extended fields
@@ -17,42 +19,68 @@ export interface Project {
   approach?: string;
   results?: string;
   architecture?: { label: string; detail: string }[];
-  evidence?: string[];
-  repoNote?: string;
-  collaboration?: string;
+  /** What Jenish built in a project made with others. */
+  part?: string;
+  /** The code can't be shared. */
+  privateCode?: boolean;
 }
 
 export const projects: Project[] = [
+  {
+    id: "evacuation-simulator",
+    title: "Adaptive Crowd and Evacuation Simulator",
+    short: "How a crowd gets out of a stadium when exits are crowded, blocked or on fire.",
+    description:
+      "A browser simulator that shows how people leave a building or a stadium, and how smarter routing helps when exits are crowded, blocked or cut off by fire.",
+    tags: ["TypeScript", "Three.js", "Vite", "Web Workers", "Playwright"],
+    roles: ["full-stack", "systems"],
+    featured: true,
+    github: "https://github.com/HerikPatel/Adaptive-Crowd-and-evacuation-simulator-",
+    demo: "https://adaptive-crowd-and-evacuation-simul.vercel.app/",
+    year: 2026,
+    part:
+      "In a team of four, I built the 3D stadium: its geometry, the linked 2D and 3D views, the crowd figures and the free camera. I also built how each person picks a route through the stadium based on their own walking speed.",
+    highlight: "A 3D stadium with 1,000 people at about 60 frames per second on an M1 MacBook Pro",
+    overview:
+      "The shortest way out is not always the fastest one once everybody takes it. This simulator lets you fill a building or a model of Rutgers' SHI Stadium with people, block an exit or start a fire, and compare how different routing strategies clear the crowd. It is a research prototype from a Rutgers course, not a safety planning tool.",
+    approach:
+      "Each person has their own walking speed and avoids the people around them. Routes come from search algorithms such as A*, and the adaptive strategy sends people around a crowd when the detour is clearly worth it. The 2D plan and the 3D view show the same running simulation, and comparisons run in Web Workers so the page stays responsive. The same seed always gives the same run.",
+    results:
+      "With 500 people in the stadium, adaptive routing cleared the crowd 6 to 9% faster on average across three seeds. Those runs are simulations on an earlier version of the movement model. With 100 people there was almost no difference, because nobody was queueing.",
+    architecture: [
+      { label: "Maps", detail: "Campus buildings and the stadium, with exits you can block" },
+      { label: "Routing", detail: "Shortest path, congestion aware and shared flow field" },
+      { label: "Movement", detail: "Personal speeds, queues and collision avoidance" },
+      { label: "Views", detail: "Linked 2D plan and Three.js stadium, with live measurements" },
+    ],
+  },
+
   // ─── FULL STACK ──────────────────────────────────────────────────────────────
 
   {
     id: "auction-master",
     title: "Auction Master",
+    short: "An auction marketplace with manual and automatic bidding.",
     description:
-      "Team-built full-stack auction platform with authentication, auction creation, manual and auto-bidding, image uploads, email notifications, real-time refresh behavior, and an admin dashboard.",
+      "A full-stack auction marketplace with manual and automatic bidding, reserve prices, image uploads, email alerts and an admin dashboard.",
     tags: ["Node.js", "Express", "MySQL", "Firebase", "JavaScript", "Multer", "Nodemailer", "REST API"],
     roles: ["full-stack"],
-    featured: true,
-    status: "wip",
-    collaboration: "Team project",
-    repoNote: "Team repository is private; implementation details are summarized from the project source and README.",
     year: 2025,
-    highlight: "Node.js/Express + MySQL · Firebase auth/storage · bidding, email notifications, admin reporting",
+    part:
+      "I built the current bids, order history and my auctions pages, and the Node.js and MySQL endpoints behind them. That includes working out how an auction ended: won, or reserve not met.",
+    privateCode: true,
+    highlight: "Buyers, customer representatives and admins each get their own side of one marketplace",
     overview:
-      "Auction Master is a team-built auction marketplace covering account access, auction creation, bidding, notifications, user profiles, and administrative reporting. The repository README documents manual and auto-bidding, image-backed listings, search/filtering, email notifications, profile management, and CSV export.",
+      "Auction Master covers the whole life of an auction. People sign up, list an item with photos, bid by hand or set an automatic limit, and get an email when something they want comes up. Customer representatives and admins have their own views.",
     approach:
-      "The project uses a Node.js/Express backend with MySQL, Firebase Authentication and Storage, Multer for uploads, Nodemailer for email workflows, and a JavaScript frontend. The documented deployment architecture separates frontend pages from backend API/database services, with periodic auction refreshes and server-side bidding/notification workflows.",
+      "The backend is Node.js and Express on MySQL. Firebase handles sign-in and storage, Multer takes the image uploads, and Nodemailer sends alerts that match new listings to the categories and price ranges a buyer saved. The JavaScript frontend refreshes live auctions every three seconds.",
     results:
-      "Implemented the core auction lifecycle and supporting platform features documented in the repository: authentication, listing creation, bidding and auto-bidding, notifications, admin visibility, data export, and profile/image handling.",
+      "The finished marketplace runs from listing to final result: bidding and automatic bidding, reserve prices, order history, notifications, admin reports and CSV export.",
     architecture: [
       { label: "Client", detail: "HTML/CSS/JavaScript auction and account flows" },
       { label: "Auth & Media", detail: "Firebase Authentication/Storage + Multer uploads" },
       { label: "API", detail: "Node.js + Express bidding, auction and notification logic" },
       { label: "Data & Messaging", detail: "MySQL persistence + Nodemailer + CSV export" },
-    ],
-    evidence: [
-      "Repository README documents manual/auto-bidding, 3-second auction refreshes, email notifications and admin reporting.",
-      "Project source includes backend, frontend, Firebase, upload and email workflow structure.",
     ],
   },
 
@@ -61,128 +89,110 @@ export const projects: Project[] = [
   {
     id: "edge-ai-benchmark",
     title: "Edge AI LLM Benchmark",
+    short: "Language models running and measured inside the browser, with no server.",
     description:
-      "Browser-native LLM benchmarking tool that runs small open-source models entirely via WebGPU — zero server, zero API cost. Measures TTFT, tokens/sec, thermal throttling, and MMLU accuracy, then compares against cloud APIs (Gemini, Claude) on cost and quality.",
+      "Runs small open-source language models entirely in the browser with WebGPU, with no server and no API bill. It measures speed, heat slowdown and answer quality, then compares them with Gemini and Claude.",
     tags: ["WebGPU", "WebLLM", "JavaScript", "Python", "Gemini API", "Anthropic API", "MMLU"],
     roles: ["ai-ml"],
-    featured: true,
     github: "https://github.com/Antarathapliyal31/edge-ai-project",
-    status: "research",
     year: 2026,
-    collaboration: "Team research project",
-    repoNote: "Public team repository; Jenish has authored benchmark/UI commits and uploaded M1 benchmark results.",
-    highlight: "Llama 3.2 1B: 73–172ms TTFT · 48–52 TPS · $0 vs. measurable cloud API cost per 20 queries",
+    part:
+      "I built the model picker, the run-all benchmark for the small models and the CSV export for each model, and ran the M1 MacBook tests.",
+    featured: true,
+    highlight: "Llama 3.2 1B in a browser tab: first token in 73 to 172 ms, then 48 to 52 tokens per second",
     overview:
-      "A research tool that benchmarks small language models running entirely inside the browser using WebGPU acceleration — no backend inference server and no local-model API cost. Models are loaded via @mlc-ai/web-llm and cached in IndexedDB so subsequent runs skip the download. Companion Python scripts benchmark cloud APIs and compare latency, throughput, quality, and per-query cost. Results are exportable as CSV.",
+      "How good is a language model that never leaves your browser? This tool downloads a small model once, keeps it in IndexedDB, and runs it on your own GPU. Companion Python scripts put the same kind of questions to cloud models, so the two can be compared on speed, quality and cost per query.",
     approach:
-      "The web frontend is built in Vanilla JS with ES6 modules. Model cards let users select from Llama 3.2 1B, Qwen 2.5 1.5B, SmolLM2 1.7B, or Llama 3.1 8B (q4f16/q4f32 quantized). Each benchmark run records TTFT and TPS for 20 standardized queries across 8 categories (factual, technical, math, code, etc.). Thermal throttling is detected by comparing the first and last 5 queries. MMLU quality is measured using 57 subjects × 2 questions each, scored against ground-truth answers. The Python scripts (gemini_testing.py, anthropic_testing.py, mmlu_benchmark.py) call the respective APIs with temperature=0 and max_tokens=10 for consistent multiple-choice evaluation. All results are exported to timestamped CSVs from multiple hardware profiles (Windows NVIDIA GPU, Mac M1, Mac M2 Pro).",
+      "The frontend is plain JavaScript on top of WebLLM. You pick Llama 3.2 1B, Qwen 2.5 1.5B, SmolLM2 1.7B or Llama 3.1 8B, and each run records time to first token and tokens per second over 20 fixed questions in 8 categories. Comparing the first five answers with the last five shows whether the machine is slowing down from heat. Quality is scored on 114 MMLU questions, two from each of 57 subjects.",
     results:
-      "Saved benchmark CSVs show Llama 3.2 1B test rows in the 73–172 ms TTFT range and roughly 48–52 tokens/sec on the recorded run; Qwen 2.5 1.5B and SmolLM2 1.7B runs are generally in the low-to-high 30s tokens/sec. The repository also includes Gemini/Claude benchmark scripts, MMLU evaluation code, thermal-throttling summaries, and results collected across multiple hardware profiles.",
+      "In the saved runs, Llama 3.2 1B gave its first token in 73 to 172 ms and wrote 48 to 52 tokens per second. Qwen 2.5 1.5B and SmolLM2 1.7B mostly stayed in the 30s. Results were collected on a Windows PC with an NVIDIA GPU, an M1 Mac and an M2 Pro Mac.",
     architecture: [
       { label: "Browser", detail: "WebGPU-capable client with model selector and benchmark UI" },
       { label: "Local Inference", detail: "@mlc-ai/web-llm executes quantized small LLMs in-browser" },
       { label: "Measurement", detail: "TTFT, TPS, token counts, load/cache and thermal-drop metrics" },
       { label: "Evaluation", detail: "CSV export + MMLU + Gemini/Claude comparison scripts" },
     ],
-    evidence: [
-      "Public source imports @mlc-ai/web-llm and instantiates MLCEngine directly in the browser.",
-      "Benchmark UI records TTFT/TPS and compares first-5 vs last-5 TPS for thermal throttling.",
-      "Jenish-authored commits add model selection/CSV export and upload M1 benchmark results.",
-    ],
   },
 
   {
     id: "industrial-anomaly-detection",
     title: "Industrial Fault Detection via SNNs",
+    short: "Spiking neural networks that look for faults in bearing vibration and ECG signals.",
     description:
-      "Brain-inspired computing research project comparing CNN and Spiking Neural Network architectures for anomaly detection on industrial bearing vibration data (CWRU) and cardiac ECG signals. Implements CNN→SNN weight transfer and surrogate gradient training across 3 architectures × 2 datasets.",
+      "Compares convolutional networks with spiking neural networks, which pass signals as short pulses the way neurons do, at finding faults in machine vibration and heartbeat data.",
     tags: ["PyTorch", "TensorFlow", "SNN", "CNN", "Python", "Jupyter", "CWRU", "ECG"],
     roles: ["ai-ml"],
-    featured: true,
-    status: "research",
-    collaboration: "Team research project",
-    repoNote: "Repository is not currently public, so the portfolio presents this as a research summary rather than a public code sample.",
     year: 2025,
-    highlight: "6 notebooks: CNN→SNN weight transfer + surrogate gradient SNNs on CWRU bearing & MIT-BIH ECG",
+    part:
+      "In a team of three, I built the third architecture: a PyTorch spiking network trained with surrogate gradients on both datasets. I also wrote part of the report.",
+    github: "https://github.com/HerikPatel/Industrial-anomaly-detection",
+    highlight: "Three architectures, two datasets, six notebooks",
     overview:
-      "A brain-inspired computing research project investigating whether Spiking Neural Networks (SNNs) — biologically plausible models where neurons communicate via discrete spikes — can match traditional CNNs for industrial anomaly detection. Two real-world datasets are used: the CWRU Bearing dataset (48kHz vibration signals from rotating motors across 10 fault classes: ball, inner race, outer race at three severities, plus normal) and the MIT-BIH / PTBDB ECG Heartbeat dataset for cardiac arrhythmia classification.",
+      "Spiking networks copy how neurons work: they stay quiet until something happens, then fire a short pulse. That could make them a good fit for sensors that run all day. This research project asks whether they can match ordinary CNNs on two real datasets: bearing vibration from Case Western Reserve University, with nine kinds of fault plus healthy motors, and heartbeat recordings from the MIT-BIH and PTBDB sets.",
     approach:
-      "Three architectures are evaluated across both datasets (6 Jupyter notebooks total). Architecture 1 trains a TensorFlow/Keras CNN on 32×32 windowed signal patches, then transfers its weights into a PyTorch SNN and fine-tunes. Architecture 2 is an Enhanced Deep CNN with regularization, class weighting, early stopping, and LR scheduling — serving as a stronger CNN baseline. Architecture 3 is a pure PyTorch pipeline: a standard ANN is trained first, then a SNN is trained using surrogate gradient methods (approximating the non-differentiable Heaviside spike function) with rate coding for input representation. Raw .mat vibration files are loaded with SciPy and segmented into overlapping 32×32 windows; ECG CSVs are normalized, padded/truncated to equal length, and reshaped to 32×32.",
+      "Each signal is cut into 32×32 windows. The first architecture trains a CNN in TensorFlow, moves its weights into a PyTorch spiking network and fine-tunes it. The second is a deeper CNN, as a stronger baseline. The third stays in PyTorch: it trains a standard network first, then a spiking one. Spikes have no useful gradient, so training uses a smooth stand-in, called a surrogate gradient, and turns each input into a rate of pulses.",
     results:
-      "The project produced six experiment notebooks spanning two datasets and three model approaches, including CNN→SNN transfer and direct surrogate-gradient SNN training. Because the team repository is not currently public, this portfolio avoids presenting unverified comparative accuracy or training-time claims.",
+      "Six notebooks cover every pairing of architecture and dataset, from CNN weights moved into a spiking network to spiking networks trained directly. The code, the data and the report are public.",
     architecture: [
       { label: "Signals", detail: "CWRU bearing vibration + ECG heartbeat data" },
       { label: "Preprocessing", detail: "Windowing/normalization into model-ready tensors" },
       { label: "Models", detail: "CNN baselines, CNN→SNN transfer and surrogate-gradient SNNs" },
       { label: "Evaluation", detail: "Notebook-based comparative experiments and research report" },
     ],
-    evidence: [
-      "Project record documents 3 architectures × 2 datasets across six notebooks.",
-      "Public code verification is intentionally not claimed because the team repository is unavailable.",
-    ],
   },
 
   {
     id: "customer-churn",
     title: "Customer Churn Prediction",
+    short: "Predicts which customers will leave, and explains why for each one.",
     description:
-      "Explainable churn prediction pipeline trained on three real-world datasets — Telco (~7K rows), SaaS (~963 rows), and BankChurners (~10K rows). Compares Logistic Regression, Random Forest, and XGBoost with dataset-specific hyperparameter tuning, then explains every prediction via SHAP beeswarm and bar plots.",
+      "Predicts which customers are about to leave, and shows the reasons for each prediction. Three models, tested on telecom, software and banking customers.",
     tags: ["Python", "XGBoost", "SHAP", "scikit-learn", "pandas", "RandomizedSearchCV"],
     roles: ["ai-ml"],
-    featured: false,
     github: "https://github.com/JenishPatel20/customer-churn-project",
-    status: "research",
     year: 2025,
-    collaboration: "3-person academic project",
-    highlight: "Holdout AUC: BankChurners 0.993 · Telco 0.824 · SaaS 0.769 · SHAP explanations",
+    part:
+      "I set up the project, built the first training, evaluation and SHAP pipeline on the Telco data, and produced the final runs and saved reports for all three datasets.",
+    featured: true,
+    highlight: "AUC of 0.85 on telecom customers and 0.99 on bank customers",
     overview:
-      "A multi-dataset churn prediction system that goes beyond a single accuracy number — the goal is to understand which features drive churn at the individual customer level. Three industry datasets are used (telecom, SaaS, banking), each with different class imbalance ratios and feature sets. Three classifiers are compared: Logistic Regression (baseline), Random Forest (900 estimators), and XGBoost (2000 estimators). SHAP (SHapley Additive exPlanations) is applied to every trained model to produce feature importance visualizations that explain predictions, not just make them. Academic project under Prof. Dr. Ruixiang Tang.",
+      "A score alone doesn't tell a company what to do about a customer who is about to leave. This project predicts churn on three datasets (about 7,000 telecom customers, 10,000 bank customers and 963 software accounts) and uses SHAP to show which facts pushed each prediction up or down. Academic project under Prof. Ruixiang Tang.",
     approach:
-      "Each dataset goes through a three-stage CLI pipeline: train (python -m src.train), evaluate (python -m src.eval), and explain (python -m src.explain). Training uses an 80/20 stratified split with class_weight='balanced' for LR and RF, and a computed scale_pos_weight for XGBoost. XGBoost is the only model subjected to RandomizedSearchCV (5-fold stratified CV, roc_auc scoring) with dataset-specific search grids: SaaS uses 120 iterations with a wider grid due to small sample size; Telco and BankChurners use 80 iterations. Evaluation produces ROC curves and confusion matrices. The explain step uses TreeExplainer for tree-based models and LinearExplainer for LR, generating both a mean-|SHAP| bar chart (top 15 features) and a beeswarm plot showing per-customer contribution distributions.",
+      "Each dataset goes through the same three commands: train, evaluate, explain. Logistic regression, random forest and XGBoost are compared on an 80/20 stratified split, with weights to correct for how few customers leave. XGBoost is tuned with a randomized search and 5-fold cross-validation. The last step draws a chart of the top features, and a plot of how each one affects individual customers.",
     results:
-      "Saved XGBoost metrics report holdout AUC 0.9934 / F1 0.9085 for BankChurners, 0.8241 / 0.6097 for Telco, and 0.7691 / 0.4286 for SaaS. The repository also contains ROC/confusion-matrix outputs and SHAP beeswarm/bar artifacts, making the model evaluation reproducible from committed files.",
+      "In the final paper, XGBoost reached a cross-validated AUC of 0.85 on Telco, 0.99 on BankChurners and 0.72 on SaaS, where the data is small and has few warning signs before a customer leaves. SHAP points to contract type and tenure for telecom customers, and to transactions and credit use for bank customers.",
     architecture: [
       { label: "Datasets", detail: "Telco, SaaS and BankChurners raw datasets" },
       { label: "Training", detail: "Preprocessing pipelines + LR/RF/XGBoost; stratified splits" },
       { label: "Tuning", detail: "5-fold RandomizedSearchCV for XGBoost with dataset-specific grids" },
       { label: "Explainability", detail: "ROC/confusion matrices + SHAP bar and beeswarm outputs" },
     ],
-    evidence: [
-      "Committed metrics files record exact holdout AUC/F1 values for all three datasets.",
-      "Training code uses fixed-seed stratified holdout splits and 5-fold stratified CV for XGBoost tuning.",
-      "Jenish-authored commits include result generation, graph/report updates and dataset setup.",
-    ],
   },
 
   {
     id: "ai-localization",
     title: "Belief-State Robot Localization",
+    short: "A lost robot works out where it is in a maze.",
     description:
-      "AI research project implementing robot self-localization under uncertainty across 4 phases: optimal BFS over belief-set state space → greedy strategy → CNN regressor trained to predict localization cost → 3-policy comparison. The agent navigates a maze without knowing its position, narrowing a belief set to a single cell.",
+      "A robot wakes up in a maze with no idea where it is, and has to move until only one answer is left. Compares a simple rule with policies guided by neural networks.",
     tags: ["Python", "PyTorch", "BFS", "CNN", "NumPy", "matplotlib"],
     roles: ["ai-ml"],
-    featured: false,
-    status: "research",
-    collaboration: "Team AI project",
-    repoNote: "Repository is private; the case study reflects verified source files accessible in the project fork.",
     year: 2025,
-    highlight: "6-channel CNN cost model · π₀/π₁/π₂ policy comparison across belief sizes 1–20",
+    part:
+      "I built the robot's belief tracking, the breadth-first search solver, all three movement policies and the code that compares them. We shared the work on training the CNNs.",
+    privateCode: true,
+    highlight: "On larger sets of possible positions, the learned policies beat the greedy one",
     overview:
-      "A 4-phase AI project tackling the fundamental problem of robot localization under uncertainty: an agent moves through a grid maze without knowing its exact position. Instead of a single known position, it maintains a belief set L — the set of all cells where it could possibly be. The agent must take actions to reduce |L| to 1 (localized). This mirrors real-world robotics where sensor noise and map uncertainty mean a robot can only reason probabilistically about its location.",
+      "The robot knows the map but not its own position. It keeps a set of every cell it could be in, and each move rules some of them out. The goal is to get that set down to one cell in as few moves as possible.",
     approach:
-      "Phase 1 formulates localization cost C* as a BFS over the belief-set state space (each node is a frozenset of possible positions), computing the minimum number of moves to localize from any initial belief set. Phase 2 implements a greedy baseline strategy (π₀) that navigates toward dead-end/corner targets, which tend to collapse belief sets faster due to topological constraints. Phase 2 also generates training data. Phase 3 trains a CNN regressor in PyTorch to predict C* from the current belief state, encoded as a 6-channel 2D spatial tensor: one channel for blocked cells, one for the current belief positions, and four directional movement channels. Training uses a LazyBeliefDataset (on-the-fly episode generation) with MSE loss. Phase 4 compares three policies: π₀ (greedy), π₁ (uses the trained Ĉ₀ model to pick moves), and π₂ (dual-CNN: uses Ĉ₁ model guided by π₁), plotting average moves to localize vs. initial belief size |L| from 1 to 20. Two trained model checkpoints are saved: best_c0_model.pt and best_c1_model.pt.",
+      "First, a breadth-first search over sets of positions finds the fewest moves needed. That is exact but slow, so a greedy policy heads for dead ends and corners, where the possibilities collapse fastest. Then CNNs written in PyTorch learn to estimate the remaining cost from a six-layer picture of the maze: the walls, the possible positions and the four moves. Two more policies use those estimates to choose each step.",
     results:
-      "The source implements and compares π₀, π₁ and π₂ over initial belief-set sizes 1–20 using saved C0/C1 model checkpoints. The portfolio describes the implemented evaluation setup but does not claim a policy winner without a committed result artifact in the repository.",
+      "The three policies were compared on 1 to 20 possible starting positions. The learned policies outperformed the greedy baseline on the larger sets.",
     architecture: [
       { label: "Belief State", detail: "Set of possible robot cells updated after each move" },
       { label: "Encoding", detail: "6-channel grid tensor: blocked, belief mask and 4 movement channels" },
       { label: "Learning", detail: "PyTorch CNN regressors estimate remaining localization cost" },
       { label: "Policies", detail: "π₀ greedy, π₁ C0-guided and π₂ C1/C0-guided comparison" },
-    ],
-    evidence: [
-      "Source defines LazyBeliefDataset and a 6-channel CNNRegressor in phase3.py.",
-      "Two model checkpoints (best_c0_model.pt and best_c1_model.pt) are committed.",
-      "comparing_policies.py evaluates π₀/π₁/π₂ for |L| = 1…20.",
     ],
   },
 
@@ -191,12 +201,11 @@ export const projects: Project[] = [
   {
     id: "android-photo-manager",
     title: "Android Photo Album Manager",
+    short: "A Java photo album app with tags, search and slideshows.",
     description:
       "Native Android photo management app built in Java with 11 Activities covering the complete feature set: create/rename/delete albums, add and tag photos from device storage, search across all albums by Location and Person tags with autocomplete, slideshow view, and on-device serialized persistence.",
     tags: ["Java", "Android SDK", "RecyclerView", "Material Design", "Intents", "Serialization"],
     roles: ["mobile"],
-    featured: false,
-    status: "live",
     year: 2023,
     highlight: "11 Activities · AND/OR tag search with autocomplete · zero third-party dependencies",
     overview:
@@ -212,12 +221,11 @@ export const projects: Project[] = [
   {
     id: "chess-engine",
     title: "Java Chess Engine",
+    short: "Two-player chess in Java with the complete rule set.",
     description:
       "Fully playable two-player console chess engine in Java implementing the complete rule set: all 6 piece types with legal move validation, check and checkmate detection, en passant, castling with first-move tracking, pawn promotion to any piece, draw offer, and resign.",
     tags: ["Java", "OOP", "Game Logic", "Algorithms", "2D Arrays"],
     roles: ["systems"],
-    featured: false,
-    status: "live",
     year: 2023,
     highlight: "Full rule set: en passant · castling · checkmate detection · pawn promotion",
     overview:

@@ -1,81 +1,76 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import { AnimatePresence, motion } from "motion/react";
-import { SiteHeader } from "@/components/site-header";
+import { ContactForm } from "@/components/contact-form";
 import { SiteFooter } from "@/components/site-footer";
-import { Hero } from "@/components/hero";
-import { RecruiterModeBanner, RecruiterModeSection } from "@/components/recruiter-mode";
-import { FeaturedProjects } from "@/components/featured-projects";
-import { LiveDemoLab } from "@/components/live-demo-lab";
-import { SkillsBento } from "@/components/skills-bento";
-import { ExperienceSection } from "@/components/experience-section";
-import { AskPortfolio } from "@/components/ask-portfolio";
-import { ContactSection } from "@/components/contact-section";
-import { AboutSection } from "@/components/about-section";
-import { TechParade } from "@/components/tech-parade";
+import { SiteHeader } from "@/components/site-header";
+import { MountainWorld } from "@/components/world/mountain-world";
+import { ViewToggle } from "@/components/world/view-toggle";
+import { experiences } from "@/data/experience";
+import { site } from "@/data/site";
 
 export default function Home() {
-  const [recruiterMode, setRecruiterMode] = useState(false);
-
-  const toggleRecruiterMode = () => setRecruiterMode((prev) => !prev);
-
-  // Scroll to section when recruiter mode turns on
-  useEffect(() => {
-    if (recruiterMode) {
-      const timer = setTimeout(() => {
-        document.getElementById("recruiter-mode")?.scrollIntoView({ behavior: "smooth" });
-      }, 50);
-      return () => clearTimeout(timer);
-    }
-  }, [recruiterMode]);
-
   return (
     <>
-      <SiteHeader onRecruiterMode={toggleRecruiterMode} recruiterMode={recruiterMode} />
+      <SiteHeader />
+      <main>
+        <MountainWorld />
 
-      <AnimatePresence>
-        {recruiterMode && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden"
-          >
-            <RecruiterModeBanner onDismiss={() => setRecruiterMode(false)} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+        <section id="experience" className="experience" data-outside>
+          <div className="wrap">
+            <h2>Experience</h2>
+            {experiences.map(({ company, companyTagline, roles }) =>
+              roles.map((role) => (
+                <article key={company + role.title}>
+                  <header>
+                    <h3>{company}</h3>
+                    <p>{companyTagline}</p>
+                  </header>
+                  <div>
+                    <h4>{role.title}</h4>
+                    <p className="when">
+                      {role.startDate} to {role.endDate}, {role.location}
+                    </p>
+                    <ul>
+                      {role.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              )),
+            )}
+          </div>
+        </section>
 
-      <main className="home-flow">
-        <Hero onRecruiterMode={toggleRecruiterMode} />
-
-        <AnimatePresence>
-          {recruiterMode && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <RecruiterModeSection />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <AboutSection />
-        <ExperienceSection />
-        <TechParade />
-        <FeaturedProjects recruiterMode={recruiterMode} />
-        <LiveDemoLab />
-        <SkillsBento />
-        <AskPortfolio />
-        <ContactSection />
+        <section id="contact" className="contact" data-outside>
+          <div className="wrap">
+            <div>
+              <h2>Say hello</h2>
+              <p>
+                I&apos;m looking for new grad and early-career roles in software, backend, full-stack, AI and data. I&apos;m in {site.location}, can work anywhere in the US, and can start from March 20, 2027.
+              </p>
+              <ul>
+                <li>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </li>
+                <li>
+                  <a href={site.linkedin}>LinkedIn</a>
+                </li>
+                <li>
+                  <a href={site.github}>GitHub</a>
+                </li>
+                <li>
+                  <a href={site.resume} target="_blank" rel="noopener">
+                    Resume (PDF)
+                  </a>
+                </li>
+              </ul>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
       </main>
-
-      <SiteFooter />
+      <SiteFooter>
+        <ViewToggle />
+      </SiteFooter>
     </>
   );
 }
