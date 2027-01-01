@@ -10,6 +10,7 @@ import { site } from "@/data/site";
 import { studioItems } from "@/data/studio";
 import type { WorldEngine } from "@/world/engine";
 import type { LandmarkId } from "@/world/landmarks";
+import { afterPaint } from "@/lib/after-paint";
 import { stops } from "@/world/stops";
 import type { StudioObjectId } from "@/world/studio";
 import { Altimeter } from "./altimeter";
@@ -147,6 +148,7 @@ export function MountainWorld() {
     if (mode !== "3d") return;
     let cancelled = false;
     let world: WorldEngine | null = null;
+    let prepared: Promise<void> | undefined;
     let tops: number[] = [];
     const measure = () => {
       tops = stops.map(({ id }) => {
@@ -168,7 +170,8 @@ export function MountainWorld() {
     });
 
     import("@/world/engine")
-      .then(({ WorldEngine }) => {
+      .then(async ({ WorldEngine }) => {
+        await afterPaint();
         if (cancelled || !canvas.current || !root.current) return;
         measure();
         world = new WorldEngine({
@@ -179,6 +182,8 @@ export function MountainWorld() {
           onLandmark: (id) => handlers.current.onLandmark(id),
           onStudioObject: (id) => handlers.current.onStudioObject(id),
         });
+        await (prepared = world.prepare());
+        if (cancelled) return;
         engine.current = world;
         world.start();
         sizes.observe(root.current);
@@ -194,7 +199,8 @@ export function MountainWorld() {
       cancelled = true;
       sizes.disconnect();
       view.disconnect();
-      world?.dispose();
+      world?.stop();
+      void Promise.allSettled([afterPaint(), prepared]).then(() => world?.dispose());
       engine.current = null;
       setReady(false);
     };
@@ -234,7 +240,7 @@ export function MountainWorld() {
           className={styles.poster}
           sizes="(max-width: 760px) 100vw, 70vw"
         />
-        <canvas ref={canvas} className={styles.canvas} aria-hidden="true" />
+        <canvas key={mode} ref={canvas} className={styles.canvas} aria-hidden="true" />
         <div className={styles.labels} aria-hidden="true">
           {(Object.keys(labelText) as LandmarkId[]).map((id) => (
             <button

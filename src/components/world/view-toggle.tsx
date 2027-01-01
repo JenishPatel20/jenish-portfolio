@@ -1,5 +1,6 @@
 "use client";
 
+import { afterPaint } from "@/lib/after-paint";
 import { canShow3d, setWorldMode, useWorldMode } from "./use-world-mode";
 
 export function ViewToggle() {
@@ -9,7 +10,8 @@ export function ViewToggle() {
     <button
       type="button"
       className="link min-h-11"
-      onClick={() => {
+      onClick={async () => {
+        await afterPaint();
         setWorldMode(mode === "3d" ? "plain" : "3d");
         window.scrollTo(0, 0);
       }}

@@ -122,6 +122,12 @@ export class WorldEngine {
     this.fit();
   }
 
+  /** Lets the graphics driver build the shaders in the background, so the first frame doesn't stall. */
+  async prepare() {
+    await this.renderer.compileAsync(this.outside, this.camera);
+    await this.renderer.compileAsync(this.inside, this.camera);
+  }
+
   start() {
     if (this.running) return;
     this.running = true;
@@ -145,6 +151,7 @@ export class WorldEngine {
       });
     Object.values(this.materials).forEach((m) => m.dispose());
     this.renderer.dispose();
+    this.renderer.forceContextLoss();
   }
 
   /** Flies towards the studio. Call `enterStudio` once the screen is covered. */
