@@ -1,75 +1,38 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Anybody, Figtree } from "next/font/google";
 import "./globals.css";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
-import { ThemeProvider } from "@/components/theme-provider";
 import { StructuredData } from "@/components/structured-data";
+import { site } from "@/data/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const anybody = Anybody({ variable: "--font-anybody", subsets: ["latin"], axes: ["wdth"] });
+const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+export const viewport: Viewport = { themeColor: "#8ecbf0" };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://jenishpatel.vercel.app"),
-  title: {
-    default: "Jenish Patel — AI/ML, Backend & Software Engineer",
-    template: "%s | Jenish Patel",
-  },
-  description:
-    "Jenish Patel is an M.S. Computer Science student at Rutgers graduating December 2026, building applied AI/ML, backend systems, data pipelines, and software projects.",
-  keywords: [
-    "Jenish Patel",
-    "AI Engineer",
-    "Machine Learning Engineer",
-    "Backend Engineer",
-    "Software Engineer",
-    "Rutgers Computer Science",
-    "FastAPI",
-    "PyTorch",
-    "WebGPU",
-  ],
-  authors: [{ name: "Jenish Patel" }],
-  creator: "Jenish Patel",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: "%s | Jenish Patel" },
+  description: site.description,
+  authors: [{ name: site.name }],
+  creator: site.name,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    title: "Jenish Patel — AI/ML, Backend & Software Engineer",
-    description:
-      "Applied AI/ML, backend systems, and software engineering portfolio. Rutgers M.S. CS · December 2026.",
-    siteName: "Jenish Patel Portfolio",
+    title: site.title,
+    description: site.description,
+    siteName: site.name,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Jenish Patel — AI/ML, Backend & Software Engineer",
-    description:
-      "Applied AI/ML, backend systems, and software engineering portfolio. Rutgers M.S. CS · December 2026.",
-  },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-      data-scroll-behavior="smooth"
-    >
-      <body className="min-h-full flex flex-col bg-pg-bg text-pg-text-1">
+    <html lang="en" className={`${anybody.variable} ${figtree.variable}`}>
+      <body>
         <StructuredData />
-        <ThemeProvider>
-          <SmoothScrollProvider>{children}</SmoothScrollProvider>
-        </ThemeProvider>
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
       </body>
     </html>
   );

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Pause, Play, RotateCcw, SkipForward } from "lucide-react";
+import { Pause, Play, RotateCcw, SkipForward } from "lucide-react";
 import { motion } from "motion/react";
 import { buildChessBoardStates, chessSequences, type ChessPiece } from "@/data/live-demo/chess-demo";
 
@@ -86,15 +85,6 @@ export function ChessReplayDemo() {
             Pre-scripted rule demonstrations for special moves and fast tactical outcomes, without needing a backend engine in the portfolio.
           </p>
         </div>
-
-        <Link
-          href="/projects/chess-engine"
-          className="inline-flex items-center gap-1 text-sm transition-colors duration-200"
-          style={{ color: "var(--pg-text-3)" }}
-        >
-          Full case study
-          <ArrowRight className="h-4 w-4" />
-        </Link>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -113,13 +103,13 @@ export function ChessReplayDemo() {
                 active
                   ? {
                       color: "var(--pg-text-1)",
-                      background: "rgba(96,165,250,0.12)",
-                      border: "1px solid rgba(96,165,250,0.28)",
+                      background: "rgba(45,95,154,0.156)",
+                      border: "1px solid rgba(45,95,154,0.364)",
                     }
                   : {
                       color: "var(--pg-text-2)",
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      background: "rgba(16,36,63,0.064)",
+                      border: "1px solid rgba(16,36,63,0.128)",
                     }
               }
             >
@@ -133,9 +123,9 @@ export function ChessReplayDemo() {
         <div
           className="rounded-[1.5rem] border p-4"
           style={{
-            borderColor: "rgba(255,255,255,0.08)",
+            borderColor: "rgba(16,36,63,0.128)",
             background:
-              "radial-gradient(circle at top, rgba(96,165,250,0.08), transparent 40%), rgba(255,255,255,0.02)",
+              "radial-gradient(circle at top, rgba(45,95,154,0.104), transparent 40%), rgba(16,36,63,0.032)",
           }}
         >
           <div className="grid grid-cols-8 gap-1">
@@ -151,14 +141,14 @@ export function ChessReplayDemo() {
                     key={square}
                     className="relative aspect-square rounded-xl border"
                     style={{
-                      background: isDark ? "rgba(96,165,250,0.08)" : "rgba(255,255,255,0.035)",
-                      borderColor: highlighted ? activeSequence.accent : "rgba(255,255,255,0.04)",
+                      background: isDark ? "rgba(45,95,154,0.104)" : "rgba(16,36,63,0.056)",
+                      borderColor: highlighted ? activeSequence.accent : "rgba(16,36,63,0.064)",
                       boxShadow: highlighted ? `0 0 0 1px ${activeSequence.accent} inset` : "none",
                     }}
                   >
                     <span
                       className="absolute left-1 top-1 text-[10px]"
-                      style={{ color: "rgba(255,255,255,0.18)" }}
+                      style={{ color: "rgba(16,36,63,0.288)" }}
                     >
                       {square}
                     </span>
@@ -172,13 +162,13 @@ export function ChessReplayDemo() {
                         style={{
                           background:
                             piece.color === "white"
-                              ? "linear-gradient(135deg, rgba(255,255,255,0.95), rgba(238,238,242,0.75))"
-                              : "linear-gradient(135deg, rgba(96,165,250,0.28), rgba(167,139,250,0.45))",
+                              ? "linear-gradient(135deg, #ffffff, #eef2f7)"
+                              : "#10243f",
                           color: piece.color === "white" ? "#11131b" : "#f8fafc",
                           boxShadow:
                             piece.color === "white"
-                              ? "0 10px 24px rgba(255,255,255,0.12)"
-                              : "0 10px 24px rgba(96,165,250,0.18)",
+                              ? "0 10px 24px rgba(16,36,63,0.192)"
+                              : "0 10px 24px rgba(45,95,154,0.234)",
                         }}
                       >
                         {getPieceLabel(piece)}
@@ -195,8 +185,8 @@ export function ChessReplayDemo() {
           <div
             className="rounded-2xl border p-4"
             style={{
-              borderColor: "rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.025)",
+              borderColor: "rgba(16,36,63,0.128)",
+              background: "rgba(16,36,63,0.04)",
             }}
           >
             <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>
@@ -224,8 +214,8 @@ export function ChessReplayDemo() {
               className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-all duration-200"
               style={{
                 color: "var(--pg-text-1)",
-                background: "rgba(96,165,250,0.12)",
-                border: "1px solid rgba(96,165,250,0.28)",
+                background: "rgba(45,95,154,0.156)",
+                border: "1px solid rgba(45,95,154,0.364)",
               }}
             >
               {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -237,8 +227,8 @@ export function ChessReplayDemo() {
               className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-all duration-200"
               style={{
                 color: "var(--pg-text-2)",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(16,36,63,0.064)",
+                border: "1px solid rgba(16,36,63,0.128)",
               }}
             >
               <SkipForward className="h-3.5 w-3.5" />
@@ -253,8 +243,8 @@ export function ChessReplayDemo() {
               className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-all duration-200"
               style={{
                 color: "var(--pg-text-2)",
-                background: "rgba(255,255,255,0.04)",
-                border: "1px solid rgba(255,255,255,0.08)",
+                background: "rgba(16,36,63,0.064)",
+                border: "1px solid rgba(16,36,63,0.128)",
               }}
             >
               <RotateCcw className="h-3.5 w-3.5" />
@@ -262,8 +252,8 @@ export function ChessReplayDemo() {
             </button>
           </div>
 
-          <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
-            <div className="mb-3 h-1.5 rounded-full" style={{ background: "rgba(255,255,255,0.06)" }}>
+          <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(16,36,63,0.128)" }}>
+            <div className="mb-3 h-1.5 rounded-full" style={{ background: "rgba(16,36,63,0.096)" }}>
               <motion.div
                 className="h-full rounded-full"
                 animate={{
@@ -271,7 +261,7 @@ export function ChessReplayDemo() {
                 }}
                 transition={{ duration: 0.2 }}
                 style={{
-                  background: `linear-gradient(90deg, ${activeSequence.accent}, rgba(255,255,255,0.8))`,
+                  background: `linear-gradient(90deg, ${activeSequence.accent}, rgba(16,36,63,0.9))`,
                 }}
               />
             </div>

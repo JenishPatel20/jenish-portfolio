@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, BarChart3 } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 import { motion } from "motion/react";
 import {
   benchmarkHardwareProfiles,
@@ -58,15 +57,6 @@ export function BenchmarkTableDemo() {
             Verified figures from the Edge AI benchmark project, using only numbers already documented in the portfolio data.
           </p>
         </div>
-
-        <Link
-          href="/projects/edge-ai-benchmark"
-          className="inline-flex items-center gap-1 text-sm transition-colors duration-200"
-          style={{ color: "var(--pg-text-3)" }}
-        >
-          Full case study
-          <ArrowRight className="h-4 w-4" />
-        </Link>
       </div>
 
       <div className="mt-5 flex flex-wrap gap-2">
@@ -76,8 +66,8 @@ export function BenchmarkTableDemo() {
             className="rounded-full border px-3 py-1 text-xs font-medium"
             style={{
               color: "var(--pg-text-2)",
-              borderColor: "rgba(255,255,255,0.10)",
-              background: "rgba(255,255,255,0.035)",
+              borderColor: "rgba(16,36,63,0.16)",
+              background: "rgba(16,36,63,0.056)",
             }}
           >
             {profile}
@@ -97,13 +87,13 @@ export function BenchmarkTableDemo() {
                 active
                   ? {
                       color: "var(--pg-text-1)",
-                      background: "rgba(34,211,238,0.12)",
-                      border: "1px solid rgba(34,211,238,0.28)",
+                      background: "rgba(45,95,154,0.156)",
+                      border: "1px solid rgba(45,95,154,0.364)",
                     }
                   : {
                       color: "var(--pg-text-2)",
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      background: "rgba(16,36,63,0.064)",
+                      border: "1px solid rgba(16,36,63,0.128)",
                     }
               }
             >
@@ -113,10 +103,10 @@ export function BenchmarkTableDemo() {
         })}
       </div>
 
-      <div className="mt-6 overflow-hidden rounded-2xl border" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+      <div className="mt-6 overflow-hidden rounded-2xl border" style={{ borderColor: "rgba(16,36,63,0.128)" }}>
         <div className="overflow-x-auto">
           <table className="min-w-full text-left text-sm">
-            <thead style={{ background: "rgba(255,255,255,0.035)" }}>
+            <thead style={{ background: "rgba(16,36,63,0.056)" }}>
               <tr>
                 <th className="px-4 py-3 font-medium" style={{ color: "var(--pg-text-2)" }}>Model</th>
                 <th className="px-4 py-3 font-medium" style={{ color: "var(--pg-text-2)" }}>Deployment</th>
@@ -134,8 +124,8 @@ export function BenchmarkTableDemo() {
                   viewport={{ once: true, amount: 0.4 }}
                   transition={{ duration: 0.28, delay: index * 0.03 }}
                   style={{
-                    borderTop: "1px solid rgba(255,255,255,0.06)",
-                    background: index === 0 ? "rgba(96,165,250,0.06)" : "transparent",
+                    borderTop: "1px solid rgba(16,36,63,0.096)",
+                    background: index === 0 ? "rgba(45,95,154,0.078)" : "transparent",
                   }}
                 >
                   <td className="px-4 py-4">
@@ -163,8 +153,8 @@ export function BenchmarkTableDemo() {
             key={item}
             className="rounded-2xl border p-3 leading-5"
             style={{
-              borderColor: "rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.025)",
+              borderColor: "rgba(16,36,63,0.128)",
+              background: "rgba(16,36,63,0.04)",
               color: "var(--pg-text-2)",
             }}
           >

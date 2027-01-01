@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Pause, Play, RotateCcw } from "lucide-react";
+import { Pause, Play, RotateCcw } from "lucide-react";
 import { motion } from "motion/react";
 import { auctionDemo, auctionRoleViews, type AuctionRole } from "@/data/live-demo/auction-demo";
 
@@ -61,24 +60,15 @@ export function AuctionMasterMiniDemo() {
             A read-only auction snapshot that highlights live bidding behavior, reserve enforcement, and role-based product thinking.
           </p>
         </div>
-
-        <Link
-          href="/projects/auction-master"
-          className="inline-flex items-center gap-1 text-sm transition-colors duration-200"
-          style={{ color: "var(--pg-text-3)" }}
-        >
-          Full case study
-          <ArrowRight className="h-4 w-4" />
-        </Link>
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_240px]">
         <div
           className="rounded-[1.75rem] border p-5"
           style={{
-            borderColor: "rgba(255,255,255,0.08)",
+            borderColor: "rgba(16,36,63,0.128)",
             background:
-              "radial-gradient(circle at top, rgba(34,211,238,0.08), transparent 36%), rgba(255,255,255,0.02)",
+              "radial-gradient(circle at top, rgba(45,95,154,0.104), transparent 36%), rgba(16,36,63,0.032)",
           }}
         >
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -102,7 +92,7 @@ export function AuctionMasterMiniDemo() {
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+            <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(16,36,63,0.128)" }}>
               <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>
                 Current bid
               </p>
@@ -111,7 +101,7 @@ export function AuctionMasterMiniDemo() {
               </p>
             </div>
 
-            <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+            <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(16,36,63,0.128)" }}>
               <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>
                 Reserve
               </p>
@@ -123,7 +113,7 @@ export function AuctionMasterMiniDemo() {
               </p>
             </div>
 
-            <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+            <div className="rounded-2xl border p-4" style={{ borderColor: "rgba(16,36,63,0.128)" }}>
               <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>
                 Next min bid
               </p>
@@ -140,8 +130,8 @@ export function AuctionMasterMiniDemo() {
                 className="rounded-full border px-3 py-1 text-xs font-medium"
                 style={{
                   color: "var(--pg-text-2)",
-                  borderColor: "rgba(255,255,255,0.10)",
-                  background: "rgba(255,255,255,0.035)",
+                  borderColor: "rgba(16,36,63,0.16)",
+                  background: "rgba(16,36,63,0.056)",
                 }}
               >
                 {feature}
@@ -160,8 +150,8 @@ export function AuctionMasterMiniDemo() {
                   className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200"
                   style={{
                     color: "var(--pg-text-1)",
-                    background: "rgba(34,211,238,0.12)",
-                    border: "1px solid rgba(34,211,238,0.28)",
+                    background: "rgba(45,95,154,0.156)",
+                    border: "1px solid rgba(45,95,154,0.364)",
                   }}
                 >
                   {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -176,8 +166,8 @@ export function AuctionMasterMiniDemo() {
                   className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200"
                   style={{
                     color: "var(--pg-text-2)",
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "rgba(16,36,63,0.064)",
+                    border: "1px solid rgba(16,36,63,0.128)",
                   }}
                 >
                   <RotateCcw className="h-3.5 w-3.5" />
@@ -191,9 +181,9 @@ export function AuctionMasterMiniDemo() {
                 <div
                   className="rounded-2xl border px-4 py-3 text-sm"
                   style={{
-                    borderColor: "rgba(255,255,255,0.08)",
+                    borderColor: "rgba(16,36,63,0.128)",
                     color: "var(--pg-text-3)",
-                    background: "rgba(255,255,255,0.025)",
+                    background: "rgba(16,36,63,0.04)",
                   }}
                 >
                   Watching for incoming bids...
@@ -208,8 +198,8 @@ export function AuctionMasterMiniDemo() {
                   transition={{ duration: 0.25, delay: index * 0.03 }}
                   className="flex items-center justify-between rounded-2xl border px-4 py-3"
                   style={{
-                    borderColor: "rgba(255,255,255,0.08)",
-                    background: index === visibleBids.length - 1 ? "rgba(34,211,238,0.08)" : "rgba(255,255,255,0.025)",
+                    borderColor: "rgba(16,36,63,0.128)",
+                    background: index === visibleBids.length - 1 ? "rgba(45,95,154,0.104)" : "rgba(16,36,63,0.04)",
                   }}
                 >
                   <div>
@@ -242,13 +232,13 @@ export function AuctionMasterMiniDemo() {
                     active
                       ? {
                           color: "var(--pg-text-1)",
-                          background: "rgba(96,165,250,0.12)",
-                          border: "1px solid rgba(96,165,250,0.28)",
+                          background: "rgba(45,95,154,0.156)",
+                          border: "1px solid rgba(45,95,154,0.364)",
                         }
                       : {
                           color: "var(--pg-text-2)",
-                          background: "rgba(255,255,255,0.04)",
-                          border: "1px solid rgba(255,255,255,0.08)",
+                          background: "rgba(16,36,63,0.064)",
+                          border: "1px solid rgba(16,36,63,0.128)",
                         }
                   }
                 >
@@ -261,8 +251,8 @@ export function AuctionMasterMiniDemo() {
           <div
             className="rounded-2xl border p-4"
             style={{
-              borderColor: "rgba(255,255,255,0.08)",
-              background: "rgba(255,255,255,0.025)",
+              borderColor: "rgba(16,36,63,0.128)",
+              background: "rgba(16,36,63,0.04)",
             }}
           >
             <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>

@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import { motion } from "motion/react";
 import { snnDatasets, snnEdges, snnNodes } from "@/data/live-demo/snn-demo";
 
@@ -42,15 +41,6 @@ export function SnnSpikeDemo() {
             A visual explainer for how signal windows move from learned features into sparse spiking activity.
           </p>
         </div>
-
-        <Link
-          href="/projects/industrial-anomaly-detection"
-          className="inline-flex items-center gap-1 text-sm transition-colors duration-200"
-          style={{ color: "var(--pg-text-3)" }}
-        >
-          Full case study
-          <ArrowRight className="h-4 w-4" />
-        </Link>
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -68,13 +58,13 @@ export function SnnSpikeDemo() {
                 active
                   ? {
                       color: "var(--pg-text-1)",
-                      background: "rgba(167,139,250,0.12)",
-                      border: "1px solid rgba(167,139,250,0.28)",
+                      background: "rgba(45,95,154,0.156)",
+                      border: "1px solid rgba(45,95,154,0.364)",
                     }
                   : {
                       color: "var(--pg-text-2)",
-                      background: "rgba(255,255,255,0.04)",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      background: "rgba(16,36,63,0.064)",
+                      border: "1px solid rgba(16,36,63,0.128)",
                     }
               }
             >
@@ -88,8 +78,8 @@ export function SnnSpikeDemo() {
           className="ml-auto inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-medium transition-all duration-200"
           style={{
             color: "var(--pg-text-1)",
-            background: "rgba(96,165,250,0.12)",
-            border: "1px solid rgba(96,165,250,0.28)",
+            background: "rgba(45,95,154,0.156)",
+            border: "1px solid rgba(45,95,154,0.364)",
           }}
         >
           {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -100,12 +90,12 @@ export function SnnSpikeDemo() {
       <div
         className="relative mt-6 overflow-hidden rounded-[1.75rem] border"
         style={{
-          borderColor: "rgba(255,255,255,0.08)",
+          borderColor: "rgba(16,36,63,0.128)",
           background:
-            "radial-gradient(circle at top, rgba(167,139,250,0.10), transparent 36%), rgba(255,255,255,0.02)",
+            "radial-gradient(circle at top, rgba(45,95,154,0.13), transparent 36%), rgba(16,36,63,0.032)",
         }}
       >
-        <div className="absolute inset-x-0 top-0 flex justify-between px-5 pt-4 text-[11px] uppercase tracking-[0.18em]" style={{ color: "rgba(255,255,255,0.24)" }}>
+        <div className="absolute inset-x-0 top-0 flex justify-between px-5 pt-4 text-[11px] uppercase tracking-[0.18em]" style={{ color: "rgba(16,36,63,0.384)" }}>
           <span>Signal</span>
           <span>Features</span>
           <span>Spikes</span>
@@ -131,7 +121,7 @@ export function SnnSpikeDemo() {
                   y1={from.y}
                   x2={to.x}
                   y2={to.y}
-                  stroke={active ? "rgba(167,139,250,0.82)" : "rgba(255,255,255,0.10)"}
+                  stroke={active ? "rgba(45,95,154,0.95)" : "rgba(16,36,63,0.16)"}
                   strokeWidth={active ? 1.1 : 0.45}
                   animate={active ? { opacity: [0.35, 1, 0.35] } : { opacity: 0.35 }}
                   transition={{ duration: 1.15, repeat: active ? Infinity : 0, ease: "easeInOut" }}
@@ -149,12 +139,12 @@ export function SnnSpikeDemo() {
                 style={{
                   left: `${node.x}%`,
                   top: `${node.y}%`,
-                  borderColor: active ? "rgba(167,139,250,0.45)" : "rgba(255,255,255,0.10)",
+                  borderColor: active ? "rgba(45,95,154,0.585)" : "rgba(16,36,63,0.16)",
                   background: active
-                    ? "radial-gradient(circle, rgba(167,139,250,0.42), rgba(96,165,250,0.10))"
-                    : "rgba(255,255,255,0.04)",
-                  color: active ? "#f5f3ff" : "rgba(255,255,255,0.58)",
-                  boxShadow: active ? "0 0 28px rgba(167,139,250,0.24)" : "none",
+                    ? "#2d5f9a"
+                    : "rgba(16,36,63,0.064)",
+                  color: active ? "#ffffff" : "rgba(16,36,63,0.9)",
+                  boxShadow: active ? "0 0 28px rgba(45,95,154,0.312)" : "none",
                 }}
                 animate={
                   active
@@ -180,8 +170,8 @@ export function SnnSpikeDemo() {
         <div
           className="rounded-2xl border p-4"
           style={{
-            borderColor: "rgba(255,255,255,0.08)",
-            background: "rgba(255,255,255,0.025)",
+            borderColor: "rgba(16,36,63,0.128)",
+            background: "rgba(16,36,63,0.04)",
           }}
         >
           <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>
@@ -195,8 +185,8 @@ export function SnnSpikeDemo() {
         <div
           className="rounded-2xl border p-4"
           style={{
-            borderColor: "rgba(255,255,255,0.08)",
-            background: "rgba(255,255,255,0.025)",
+            borderColor: "rgba(16,36,63,0.128)",
+            background: "rgba(16,36,63,0.04)",
           }}
         >
           <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "var(--pg-text-3)" }}>

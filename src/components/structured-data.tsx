@@ -1,32 +1,24 @@
+import { site } from "@/data/site";
+
 export function StructuredData() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: "Jenish Patel",
-    url: "https://jenishpatel.vercel.app",
-    sameAs: [
-      "https://github.com/JenishPatel20",
-      "https://www.linkedin.com/in/jenish--patel",
-    ],
-    alumniOf: {
-      "@type": "CollegeOrUniversity",
-      name: "Rutgers University",
-    },
+    name: site.name,
+    url: site.url,
+    sameAs: [site.github, site.linkedin],
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Rutgers University" },
     knowsAbout: [
+      "Software Engineering",
+      "Backend Engineering",
       "Applied AI",
       "Machine Learning",
-      "Backend Engineering",
+      "Data Engineering",
       "FastAPI",
       "PyTorch",
       "PostgreSQL",
       "WebGPU",
     ],
   };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
-    />
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }

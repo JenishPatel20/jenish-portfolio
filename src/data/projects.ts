@@ -3,6 +3,8 @@ export type RoleFilter = "ai-ml" | "full-stack" | "systems" | "mobile";
 export interface Project {
   id: string;
   title: string;
+  /** One line for lists and the mountain. */
+  short: string;
   description: string;
   tags: string[];
   roles: RoleFilter[];
@@ -28,6 +30,7 @@ export const projects: Project[] = [
   {
     id: "auction-master",
     title: "Auction Master",
+    short: "An auction marketplace with manual and automatic bidding, built with a team.",
     description:
       "Team-built full-stack auction platform with authentication, auction creation, manual and auto-bidding, image uploads, email notifications, real-time refresh behavior, and an admin dashboard.",
     tags: ["Node.js", "Express", "MySQL", "Firebase", "JavaScript", "Multer", "Nodemailer", "REST API"],
@@ -61,6 +64,7 @@ export const projects: Project[] = [
   {
     id: "edge-ai-benchmark",
     title: "Edge AI LLM Benchmark",
+    short: "Language models running and measured inside the browser, with no server.",
     description:
       "Browser-native LLM benchmarking tool that runs small open-source models entirely via WebGPU — zero server, zero API cost. Measures TTFT, tokens/sec, thermal throttling, and MMLU accuracy, then compares against cloud APIs (Gemini, Claude) on cost and quality.",
     tags: ["WebGPU", "WebLLM", "JavaScript", "Python", "Gemini API", "Anthropic API", "MMLU"],
@@ -94,6 +98,7 @@ export const projects: Project[] = [
   {
     id: "industrial-anomaly-detection",
     title: "Industrial Fault Detection via SNNs",
+    short: "Spiking neural networks that look for faults in bearing vibration and ECG signals.",
     description:
       "Brain-inspired computing research project comparing CNN and Spiking Neural Network architectures for anomaly detection on industrial bearing vibration data (CWRU) and cardiac ECG signals. Implements CNN→SNN weight transfer and surrogate gradient training across 3 architectures × 2 datasets.",
     tags: ["PyTorch", "TensorFlow", "SNN", "CNN", "Python", "Jupyter", "CWRU", "ECG"],
@@ -125,6 +130,7 @@ export const projects: Project[] = [
   {
     id: "customer-churn",
     title: "Customer Churn Prediction",
+    short: "Predicts which customers will leave, and explains why for each one.",
     description:
       "Explainable churn prediction pipeline trained on three real-world datasets — Telco (~7K rows), SaaS (~963 rows), and BankChurners (~10K rows). Compares Logistic Regression, Random Forest, and XGBoost with dataset-specific hyperparameter tuning, then explains every prediction via SHAP beeswarm and bar plots.",
     tags: ["Python", "XGBoost", "SHAP", "scikit-learn", "pandas", "RandomizedSearchCV"],
@@ -157,6 +163,7 @@ export const projects: Project[] = [
   {
     id: "ai-localization",
     title: "Belief-State Robot Localization",
+    short: "A lost robot works out where it is in a maze.",
     description:
       "AI research project implementing robot self-localization under uncertainty across 4 phases: optimal BFS over belief-set state space → greedy strategy → CNN regressor trained to predict localization cost → 3-policy comparison. The agent navigates a maze without knowing its position, narrowing a belief set to a single cell.",
     tags: ["Python", "PyTorch", "BFS", "CNN", "NumPy", "matplotlib"],
@@ -191,6 +198,7 @@ export const projects: Project[] = [
   {
     id: "android-photo-manager",
     title: "Android Photo Album Manager",
+    short: "A Java photo album app with tags, search and slideshows.",
     description:
       "Native Android photo management app built in Java with 11 Activities covering the complete feature set: create/rename/delete albums, add and tag photos from device storage, search across all albums by Location and Person tags with autocomplete, slideshow view, and on-device serialized persistence.",
     tags: ["Java", "Android SDK", "RecyclerView", "Material Design", "Intents", "Serialization"],
@@ -212,6 +220,7 @@ export const projects: Project[] = [
   {
     id: "chess-engine",
     title: "Java Chess Engine",
+    short: "Two-player chess in Java with the complete rule set.",
     description:
       "Fully playable two-player console chess engine in Java implementing the complete rule set: all 6 piece types with legal move validation, check and checkmate detection, en passant, castling with first-move tracking, pawn promotion to any piece, draw offer, and resign.",
     tags: ["Java", "OOP", "Game Logic", "Algorithms", "2D Arrays"],
